@@ -150,7 +150,7 @@ export function PatientForm({ patient }: { patient: Patient }) {
 
 export function PatientPageHeader({ name }: { name: string }) {
   return (
-    <div className="flex items-center gap-3">
+    <div className="no-print flex items-center gap-3">
       <Link
         href="/pacientes"
         className="icon-btn"

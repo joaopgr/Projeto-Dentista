@@ -35,10 +35,10 @@ export function SidebarNav() {
             key={href}
             href={href}
             className={cn(
-              "flex items-center gap-3 border-l-2 px-3 py-2.5 text-sm transition",
+              "mb-1 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition",
               active
-                ? "border-white bg-white/10 font-medium text-white"
-                : "border-transparent text-teal-100/75 hover:bg-white/5 hover:text-white"
+                ? "bg-teal-500 font-medium text-white shadow-sm"
+                : "text-slate-600 hover:bg-teal-50 hover:text-teal-800"
             )}
           >
             <Icon className="h-4 w-4 shrink-0" />
@@ -65,10 +65,10 @@ export function MobileNav() {
             key={href}
             href={href}
             className={cn(
-              "flex shrink-0 items-center gap-1.5 border-b-2 px-3 py-2.5 text-xs font-medium",
+              "flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium",
               active
-                ? "border-teal-800 text-teal-900"
-                : "border-transparent text-slate-500"
+                ? "bg-teal-500 text-white"
+                : "text-slate-500 hover:bg-teal-50"
             )}
           >
             <Icon className="h-3.5 w-3.5" />

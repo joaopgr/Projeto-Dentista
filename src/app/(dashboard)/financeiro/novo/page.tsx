@@ -6,19 +6,22 @@ import { FormEvent, useEffect, useState, Suspense } from "react";
 import { ArrowLeft } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { createPaymentRecord, type PaymentMethod } from "@/lib/finance";
-import { parseMoneyInput } from "@/lib/utils";
+import { formatCurrency, parseMoneyInput } from "@/lib/utils";
 import {
   defaultPaymentFormState,
   PaymentFormSection,
   type PaymentFormState,
 } from "@/components/finance/payment-form-section";
-import { Button, Card, Select, Textarea } from "@/components/ui/form";
+import { Button, Card, Input, Select, Textarea } from "@/components/ui/form";
 import { PROCEDURE_TYPES, type Patient } from "@/types/database";
 
 function NewPaymentForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const preselected = searchParams.get("paciente") || "";
+  const planId = searchParams.get("plano") || "";
+  const presetAmount = searchParams.get("valor") || "";
+  const presetDescription = searchParams.get("descricao") || "";
 
   const [patients, setPatients] = useState<Patient[]>([]);
   const [loading, setLoading] = useState(false);
@@ -40,6 +43,17 @@ function NewPaymentForm() {
   useEffect(() => {
     if (preselected) setPatientId(preselected);
   }, [preselected]);
+
+  useEffect(() => {
+    if (presetDescription) setDescription(presetDescription);
+    const cents = parseInt(presetAmount, 10);
+    if (!Number.isNaN(cents) && cents > 0) {
+      setPaymentForm((prev) => ({
+        ...prev,
+        total_amount: formatCurrency(cents / 100),
+      }));
+    }
+  }, [presetAmount, presetDescription]);
 
   function updatePayment(field: keyof PaymentFormState, value: string | boolean) {
     setPaymentForm((prev) => ({ ...prev, [field]: value }));
@@ -72,6 +86,7 @@ function NewPaymentForm() {
       installmentsCount: parseInt(paymentForm.installments_count, 10) || 1,
       firstDueDate: paymentForm.first_due_date,
       notes: notes || paymentForm.notes,
+      treatmentPlanId: planId || null,
     });
 
     if ("error" in result) {
@@ -99,17 +114,26 @@ function NewPaymentForm() {
           ))}
         </Select>
 
-        <Select
-          label="Procedimento *"
-          required
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-        >
-          <option value="">Selecione</option>
-          {PROCEDURE_TYPES.map((t) => (
-            <option key={t} value={t}>{t}</option>
-          ))}
-        </Select>
+        {planId ? (
+          <Input
+            label="Descrição *"
+            required
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+          />
+        ) : (
+          <Select
+            label="Procedimento *"
+            required
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+          >
+            <option value="">Selecione</option>
+            {PROCEDURE_TYPES.map((t) => (
+              <option key={t} value={t}>{t}</option>
+            ))}
+          </Select>
+        )}
 
         <PaymentFormSection
           form={paymentForm}

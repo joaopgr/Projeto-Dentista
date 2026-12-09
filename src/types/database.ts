@@ -53,6 +53,68 @@ export const APPOINTMENT_STATUS_LABELS: Record<AppointmentStatus, string> = {
   no_show: "Faltou",
 };
 
+export type TreatmentPlanStatus =
+  | "draft"
+  | "approved"
+  | "in_progress"
+  | "completed"
+  | "cancelled";
+
+export type TreatmentItemStatus = "planned" | "in_progress" | "done" | "cancelled";
+
+export type TreatmentLocationType =
+  | "tooth"
+  | "sextant"
+  | "arch"
+  | "soft_tissue"
+  | "other";
+
+export type TreatmentPlanItem = {
+  id: string;
+  user_id: string;
+  plan_id: string;
+  procedure_type: string;
+  location_type: TreatmentLocationType | null;
+  tooth: string | null;
+  region: string | null;
+  surfaces: string | null;
+  condition: string | null;
+  amount: number;
+  status: TreatmentItemStatus;
+  notes: string | null;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+};
+
+export type TreatmentPlan = {
+  id: string;
+  user_id: string;
+  patient_id: string;
+  title: string;
+  status: TreatmentPlanStatus;
+  notes: string | null;
+  payment_id: string | null;
+  created_at: string;
+  updated_at: string;
+  treatment_plan_items?: TreatmentPlanItem[];
+};
+
+export const TREATMENT_PLAN_STATUS_LABELS: Record<TreatmentPlanStatus, string> = {
+  draft: "Rascunho",
+  approved: "Aprovado",
+  in_progress: "Em andamento",
+  completed: "Concluído",
+  cancelled: "Cancelado",
+};
+
+export const TREATMENT_ITEM_STATUS_LABELS: Record<TreatmentItemStatus, string> = {
+  planned: "Planejado",
+  in_progress: "Em andamento",
+  done: "Realizado",
+  cancelled: "Cancelado",
+};
+
 export const PROCEDURE_TYPES = [
   "Consulta",
   "Limpeza",
@@ -158,6 +220,25 @@ export type PaymentInstallment = {
 export type PaymentWithDetails = Payment & {
   patients: Pick<Patient, "id" | "full_name">;
   payment_installments: PaymentInstallment[];
+};
+
+export type PatientDocumentKind = "atestado" | "comparecimento" | "declaracao";
+
+export type PatientDocument = {
+  id: string;
+  user_id: string;
+  patient_id: string;
+  kind: PatientDocumentKind;
+  title: string;
+  body: string;
+  issued_on: string;
+  created_at: string;
+};
+
+export const PATIENT_DOCUMENT_LABELS: Record<PatientDocumentKind, string> = {
+  atestado: "Atestado odontológico",
+  comparecimento: "Comprovante de comparecimento",
+  declaracao: "Declaração",
 };
 
 export const INSTALLMENT_STATUS_LABELS = {

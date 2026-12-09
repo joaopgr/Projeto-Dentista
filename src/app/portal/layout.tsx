@@ -21,7 +21,7 @@ export default async function PortalLayout({
   }
 
   return (
-    <div className="min-h-screen bg-[#f4f3f1]">
+    <div className="min-h-screen bg-[#f4f7fb]">
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-3xl items-center justify-between px-5 py-5">
           <BrandLogo variant="portal" />

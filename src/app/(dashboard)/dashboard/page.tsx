@@ -47,15 +47,10 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-slate-200 pb-6">
-        <p className="text-xs font-medium uppercase tracking-[0.16em] text-teal-800">
-          {BRAND.name}
-        </p>
-        <h1 className="mt-2 font-serif text-3xl font-medium text-slate-900">
-          Painel
-        </h1>
-        <p className="mt-2 capitalize text-sm text-slate-500">
-          {format(today, "EEEE, d 'de' MMMM", { locale: ptBR })}
+      <div className="text-center">
+        <h1 className="text-3xl font-semibold tracking-tight text-slate-800">Painel</h1>
+        <p className="mt-1 text-sm capitalize text-slate-500">
+          {BRAND.name} · {format(today, "EEEE, d 'de' MMMM", { locale: ptBR })}
         </p>
       </div>
 
@@ -131,7 +126,7 @@ export default async function DashboardPage() {
                     href={`/agenda/${apt.id}`}
                     className="list-row !flex-nowrap items-center"
                   >
-                    <div className="flex shrink-0 flex-col items-center justify-center rounded-md bg-teal-900 px-3 py-2 text-white">
+                    <div className="flex shrink-0 flex-col items-center justify-center rounded-xl bg-teal-500 px-3 py-2 text-white">
                       <span className="text-sm font-bold leading-tight">
                         {formatAppointmentRange(apt.scheduled_at, apt.duration_minutes)}
                       </span>
@@ -176,20 +171,24 @@ function StatCard({
   color: "teal" | "blue" | "slate";
   alert?: boolean;
 }) {
-  const accents = {
-    teal: "text-teal-800",
-    blue: "text-slate-700",
-    slate: "text-slate-700",
+  const iconBg = {
+    teal: "bg-teal-500",
+    blue: "bg-sky-500",
+    slate: alert ? "bg-amber-500" : "bg-teal-500",
   };
 
   return (
     <Link href={href} className="group">
       <div
-        className={`rounded-lg border bg-white p-5 transition group-hover:border-slate-300 ${alert ? "border-amber-300" : "border-slate-200"}`}
+        className={`flex items-center justify-between rounded-2xl border bg-white p-5 shadow-sm transition group-hover:-translate-y-0.5 group-hover:shadow-md ${alert ? "border-amber-200" : "border-slate-100"}`}
       >
-        <div className={`mb-4 ${accents[color]}`}>{icon}</div>
-        <p className="font-serif text-3xl text-slate-900">{value}</p>
-        <p className="mt-1 text-sm text-slate-500">{label}</p>
+        <div>
+          <p className="text-sm text-slate-500">{label}</p>
+          <p className="mt-1 text-3xl font-semibold text-slate-800">{value}</p>
+        </div>
+        <div className={`flex h-12 w-12 items-center justify-center rounded-xl text-white ${iconBg[color]}`}>
+          {icon}
+        </div>
       </div>
     </Link>
   );

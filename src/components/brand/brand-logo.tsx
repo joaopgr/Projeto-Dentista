@@ -23,11 +23,11 @@ function BrandMark({
   return (
     <div
       className={cn(
-        "flex shrink-0 items-center justify-center rounded-sm font-serif font-medium tracking-tight",
+        "flex shrink-0 items-center justify-center rounded-xl font-semibold tracking-tight",
         sizes[size],
         light
           ? "border border-white/30 text-white"
-          : "bg-teal-900 text-white"
+          : "bg-teal-500 text-white"
       )}
       aria-hidden
     >
@@ -55,27 +55,15 @@ export function BrandLogo({
     );
   }
 
-  const isSidebar = variant === "sidebar";
-
   return (
     <div className={cn("flex min-w-0 items-center gap-3", className)}>
-      <BrandMark size={variant === "header" ? "sm" : "md"} light={isSidebar} />
+      <BrandMark size={variant === "header" ? "sm" : "md"} />
       <div className="min-w-0">
-        <p
-          className={cn(
-            "truncate font-serif text-lg font-medium leading-tight",
-            isSidebar ? "text-white" : "text-slate-900"
-          )}
-        >
-          {variant === "header" ? BRAND.shortName : BRAND.name}
+        <p className="truncate text-sm font-semibold leading-tight text-slate-900">
+          {BRAND.shortName}
         </p>
         {showTagline && (
-          <p
-            className={cn(
-              "truncate text-xs",
-              isSidebar ? "text-teal-100/70" : "text-slate-500"
-            )}
-          >
+          <p className="truncate text-xs text-slate-500">
             {variant === "portal" ? "Área do paciente" : BRAND.tagline}
           </p>
         )}

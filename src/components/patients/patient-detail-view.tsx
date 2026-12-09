@@ -2,11 +2,14 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Calendar, CreditCard, User } from "lucide-react";
+import { Calendar, ClipboardList, CreditCard, ScrollText, User } from "lucide-react";
 import { getPaymentMethodLabel, sumPaid } from "@/lib/finance";
 import { formatAppointmentRange } from "@/lib/appointments/calendar";
 import { cn, formatCurrency, splitScheduledAt } from "@/lib/utils";
 import { PatientForm } from "@/components/patients/patient-form";
+import { DocumentIssuer } from "@/components/patients/document-issuer";
+import { PatientHistory } from "@/components/patients/patient-history";
+import { TreatmentPlansPanel } from "@/components/patients/treatment-plans-panel";
 import {
   APPOINTMENT_STATUS_LABELS,
   formatDurationMinutes,
@@ -14,16 +17,20 @@ import {
   type Patient,
   type Payment,
   type PaymentInstallment,
+  type PatientDocument,
+  type TreatmentPlan,
 } from "@/types/database";
 
 type PaymentWithInstallments = Payment & {
   payment_installments: PaymentInstallment[];
 };
 
-type Tab = "dados" | "atendimentos" | "pagamentos";
+type Tab = "dados" | "plano" | "historico" | "atendimentos" | "pagamentos";
 
 const tabs: { id: Tab; label: string; icon: typeof User }[] = [
   { id: "dados", label: "Dados", icon: User },
+  { id: "plano", label: "Plano", icon: ClipboardList },
+  { id: "historico", label: "Histórico", icon: ScrollText },
   { id: "atendimentos", label: "Atendimentos", icon: Calendar },
   { id: "pagamentos", label: "Pagamentos", icon: CreditCard },
 ];
@@ -32,16 +39,25 @@ export function PatientDetailView({
   patient,
   appointments,
   payments,
+  treatmentPlans,
+  treatmentPlansError,
+  documents,
+  documentsError,
 }: {
   patient: Patient;
   appointments: Appointment[];
   payments: PaymentWithInstallments[];
+  treatmentPlans: TreatmentPlan[];
+  treatmentPlansError: string | null;
+  documents: PatientDocument[];
+  documentsError: string | null;
 }) {
   const [tab, setTab] = useState<Tab>("dados");
+  const [issuedDocuments, setIssuedDocuments] = useState(documents);
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap gap-2">
+      <div className="no-print flex flex-wrap gap-2">
         <Link
           href={`/agenda/novo?paciente=${patient.id}`}
           className="btn-soft"
@@ -56,7 +72,7 @@ export function PatientDetailView({
         </Link>
       </div>
 
-      <div className="pill-tabs w-full">
+      <div className="pill-tabs no-print w-full">
         {tabs.map(({ id, label, icon: Icon }) => (
           <button
             key={id}
@@ -68,15 +84,40 @@ export function PatientDetailView({
             )}
           >
             <Icon className="h-4 w-4" />
-            <span className="hidden sm:inline">{label}</span>
+            <span className="text-xs sm:text-sm">{label}</span>
           </button>
         ))}
       </div>
 
       {tab === "dados" && <PatientForm patient={patient} />}
 
+      {tab === "plano" && (
+        <TreatmentPlansPanel
+          patientId={patient.id}
+          plans={treatmentPlans}
+          loadError={treatmentPlansError}
+        />
+      )}
+
+      {tab === "historico" && (
+        <PatientHistory
+          appointments={appointments}
+          treatmentPlans={treatmentPlans}
+          documents={issuedDocuments}
+          onShowPlan={() => setTab("plano")}
+        />
+      )}
+
       {tab === "atendimentos" && (
-        <div className="overflow-hidden rounded-lg border border-white/60 bg-white/90 ">
+        <div className="space-y-4">
+          <DocumentIssuer
+            patient={patient}
+            documentsError={documentsError}
+            onCreated={(created) =>
+              setIssuedDocuments((current) => [created, ...current])
+            }
+          />
+        <div className="appointment-list overflow-hidden rounded-lg border border-white/60 bg-white/90">
           {!appointments.length ? (
             <div className="px-4 py-10 text-center text-sm text-slate-500">
               Nenhum atendimento registrado.{" "}
@@ -115,6 +156,7 @@ export function PatientDetailView({
               })}
             </div>
           )}
+        </div>
         </div>
       )}
 

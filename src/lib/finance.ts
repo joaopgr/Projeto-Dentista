@@ -56,6 +56,7 @@ export type CreatePaymentParams = {
   installmentsCount: number;
   firstDueDate: string;
   notes?: string | null;
+  treatmentPlanId?: string | null;
 };
 
 export async function createPaymentRecord(
@@ -74,6 +75,7 @@ export async function createPaymentRecord(
     installmentsCount,
     firstDueDate,
     notes,
+    treatmentPlanId,
   } = params;
 
   if (procedureAmount <= 0) {
@@ -131,6 +133,28 @@ export async function createPaymentRecord(
 
   if (installmentsError) {
     return { error: "Erro ao criar parcelas." };
+  }
+
+  if (treatmentPlanId) {
+    const { data: plan } = await supabase
+      .from("treatment_plans")
+      .select("status")
+      .eq("id", treatmentPlanId)
+      .maybeSingle();
+
+    const keepStatus =
+      plan?.status === "in_progress" || plan?.status === "completed"
+        ? plan.status
+        : "approved";
+
+    const { error: linkError } = await supabase
+      .from("treatment_plans")
+      .update({ payment_id: payment.id, status: keepStatus })
+      .eq("id", treatmentPlanId);
+
+    if (linkError) {
+      return { paymentId: payment.id };
+    }
   }
 
   return { paymentId: payment.id };
