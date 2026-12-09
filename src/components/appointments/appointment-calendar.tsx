@@ -263,7 +263,7 @@ function FreeSlotsSummary({
             return (
               <div
                 key={dayKey}
-                className="rounded-[1.25rem] border border-emerald-200/60 bg-emerald-50/50 p-3"
+                className="rounded-lg border border-emerald-200/60 bg-emerald-50/50 p-3"
               >
                 <p className="font-medium capitalize text-slate-900">
                   {format(day, "EEEE, d/MM", { locale: ptBR })}
@@ -290,7 +290,7 @@ function FreeSlotsSummary({
           return (
             <div
               key={dayKey}
-              className="rounded-[1.25rem] border border-slate-200/60 bg-slate-50/40 p-3"
+              className="rounded-lg border border-slate-200/60 bg-slate-50/40 p-3"
             >
               <p className="font-medium capitalize text-slate-900">
                 {format(day, "EEEE, d/MM", { locale: ptBR })}
@@ -348,7 +348,7 @@ function Card({
   return (
     <div
       className={cn(
-        "rounded-[1.75rem] border border-white/60 bg-white/90 p-6 shadow-[0_8px_30px_rgba(15,23,42,0.06)]",
+        "rounded-lg border border-white/60 bg-white/90 p-6 ",
         className
       )}
     >

@@ -47,11 +47,14 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-8">
-      <div className="rounded-[2rem] bg-gradient-to-br from-teal-700 via-teal-600 to-teal-800 p-7 text-white shadow-xl shadow-teal-800/25">
-        <p className="text-sm font-medium text-teal-100">{BRAND.name}</p>
-        <h1 className="mt-1 text-2xl font-bold">Painel administrativo</h1>
-        <p className="mt-1 text-sm text-teal-100/90">{BRAND.tagline}</p>
-        <p className="mt-3 capitalize text-teal-50/80">
+      <div className="border-b border-slate-200 pb-6">
+        <p className="text-xs font-medium uppercase tracking-[0.16em] text-teal-800">
+          {BRAND.name}
+        </p>
+        <h1 className="mt-2 font-serif text-3xl font-medium text-slate-900">
+          Painel
+        </h1>
+        <p className="mt-2 capitalize text-sm text-slate-500">
           {format(today, "EEEE, d 'de' MMMM", { locale: ptBR })}
         </p>
       </div>
@@ -82,8 +85,8 @@ export default async function DashboardPage() {
       </div>
 
       {lowStockCount > 0 && (
-        <div className="flex items-center gap-3 rounded-[1.5rem] border border-slate-200/60 bg-white/80 p-4 shadow-sm backdrop-blur-sm">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-slate-100">
+        <div className="flex items-center gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-white">
             <AlertTriangle className="h-5 w-5 text-slate-600" />
           </div>
           <div className="flex-1">
@@ -128,7 +131,7 @@ export default async function DashboardPage() {
                     href={`/agenda/${apt.id}`}
                     className="list-row !flex-nowrap items-center"
                   >
-                    <div className="flex shrink-0 flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-teal-500 to-teal-700 px-3 py-2 text-white shadow-md shadow-teal-600/25">
+                    <div className="flex shrink-0 flex-col items-center justify-center rounded-md bg-teal-900 px-3 py-2 text-white">
                       <span className="text-sm font-bold leading-tight">
                         {formatAppointmentRange(apt.scheduled_at, apt.duration_minutes)}
                       </span>
@@ -144,7 +147,7 @@ export default async function DashboardPage() {
                         {apt.procedure_type || "Consulta"}
                       </p>
                     </div>
-                    <span className="shrink-0 rounded-full bg-teal-100 px-2.5 py-1 text-xs font-medium text-teal-800">
+                    <span className="shrink-0 rounded-md bg-slate-100 px-2 py-1 text-xs font-medium text-slate-700">
                       {APPOINTMENT_STATUS_LABELS[apt.status as keyof typeof APPOINTMENT_STATUS_LABELS]}
                     </span>
                   </Link>
@@ -173,22 +176,20 @@ function StatCard({
   color: "teal" | "blue" | "slate";
   alert?: boolean;
 }) {
-  const colors = {
-    teal: "from-teal-500 to-teal-600 shadow-teal-500/20",
-    blue: "from-sky-500 to-blue-600 shadow-sky-500/20",
-    slate: "from-slate-600 to-slate-700 shadow-slate-500/20",
+  const accents = {
+    teal: "text-teal-800",
+    blue: "text-slate-700",
+    slate: "text-slate-700",
   };
 
   return (
     <Link href={href} className="group">
       <div
-        className={`rounded-[1.75rem] bg-gradient-to-br ${colors[color]} p-6 text-white shadow-xl transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-2xl ${alert ? "ring-2 ring-slate-300/80 ring-offset-2" : ""}`}
+        className={`rounded-lg border bg-white p-5 transition group-hover:border-slate-300 ${alert ? "border-amber-300" : "border-slate-200"}`}
       >
-        <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-sm">
-          {icon}
-        </div>
-        <p className="text-3xl font-bold">{value}</p>
-        <p className="mt-1 text-sm text-white/80">{label}</p>
+        <div className={`mb-4 ${accents[color]}`}>{icon}</div>
+        <p className="font-serif text-3xl text-slate-900">{value}</p>
+        <p className="mt-1 text-sm text-slate-500">{label}</p>
       </div>
     </Link>
   );

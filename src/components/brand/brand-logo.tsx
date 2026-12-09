@@ -15,19 +15,19 @@ function BrandMark({
   light?: boolean;
 }) {
   const sizes = {
-    sm: "h-9 w-9 rounded-2xl text-sm",
-    md: "h-11 w-11 rounded-2xl text-base",
-    lg: "h-[4.5rem] w-[4.5rem] rounded-[1.75rem] text-2xl",
+    sm: "h-8 w-8 text-xs",
+    md: "h-9 w-9 text-sm",
+    lg: "h-12 w-12 text-base",
   };
 
   return (
     <div
       className={cn(
-        "flex shrink-0 items-center justify-center font-bold tracking-tight shadow-lg",
+        "flex shrink-0 items-center justify-center rounded-sm font-serif font-medium tracking-tight",
         sizes[size],
         light
-          ? "bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-sm"
-          : "bg-gradient-to-br from-teal-600 to-teal-800 text-white ring-1 ring-teal-700/20"
+          ? "border border-white/30 text-white"
+          : "bg-teal-900 text-white"
       )}
       aria-hidden
     >
@@ -43,17 +43,13 @@ export function BrandLogo({
 }: BrandLogoProps) {
   if (variant === "hero") {
     return (
-      <div className={cn("text-center", className)}>
-        <div className="mx-auto mb-5 flex justify-center">
-          <BrandMark size="lg" light />
-        </div>
-        <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+      <div className={cn("text-left", className)}>
+        <BrandMark size="lg" light />
+        <h1 className="mt-6 font-serif text-4xl font-medium leading-tight tracking-tight text-white">
           {BRAND.name}
         </h1>
         {showTagline && (
-          <p className="mt-2 text-sm font-medium text-teal-100/90 sm:text-base">
-            {BRAND.tagline}
-          </p>
+          <p className="mt-3 text-sm text-teal-100/80">{BRAND.tagline}</p>
         )}
       </div>
     );
@@ -63,16 +59,12 @@ export function BrandLogo({
 
   return (
     <div className={cn("flex min-w-0 items-center gap-3", className)}>
-      <BrandMark
-        size={variant === "header" ? "sm" : "md"}
-        light={isSidebar}
-      />
+      <BrandMark size={variant === "header" ? "sm" : "md"} light={isSidebar} />
       <div className="min-w-0">
         <p
           className={cn(
-            "truncate font-bold leading-tight",
-            isSidebar ? "text-white" : "text-slate-900",
-            variant === "header" ? "text-sm" : "text-base"
+            "truncate font-serif text-lg font-medium leading-tight",
+            isSidebar ? "text-white" : "text-slate-900"
           )}
         >
           {variant === "header" ? BRAND.shortName : BRAND.name}
@@ -81,8 +73,7 @@ export function BrandLogo({
           <p
             className={cn(
               "truncate text-xs",
-              isSidebar ? "text-teal-200/80" : "text-slate-500",
-              variant === "portal" && "text-teal-700/80"
+              isSidebar ? "text-teal-100/70" : "text-slate-500"
             )}
           >
             {variant === "portal" ? "Área do paciente" : BRAND.tagline}

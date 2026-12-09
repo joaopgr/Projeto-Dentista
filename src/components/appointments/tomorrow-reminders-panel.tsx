@@ -41,7 +41,7 @@ export function TomorrowRemindersPanel({
   });
 
   return (
-    <div className="rounded-[1.75rem] border border-amber-200/50 bg-gradient-to-br from-amber-50/90 via-white to-white p-6 shadow-[0_8px_30px_rgba(245,158,11,0.08)]">
+    <div className="rounded-lg border border-amber-200 bg-amber-50 p-6">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="font-semibold text-slate-900">
@@ -53,14 +53,14 @@ export function TomorrowRemindersPanel({
           </p>
         </div>
         {pending.length > 0 && (
-          <span className="rounded-full bg-amber-100 px-3.5 py-1.5 text-xs font-semibold text-amber-900 shadow-sm">
+          <span className="rounded-md bg-amber-100 px-3.5 py-1.5 text-xs font-semibold text-amber-900 shadow-sm">
             {pending.length} lembrete(s) pendente(s)
           </span>
         )}
       </div>
 
       {appointments.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-amber-200/80 bg-white/60 px-4 py-6 text-center text-sm text-slate-500">
+        <p className="rounded-md border border-dashed border-amber-200/80 bg-white/60 px-4 py-6 text-center text-sm text-slate-500">
           Nenhuma consulta <strong>agendada</strong> pendente de confirmação para
           hoje ou amanhã.
         </p>
@@ -169,7 +169,7 @@ function ReminderRow({
 
   return (
     <li
-      className={`rounded-2xl border p-4 transition-all duration-200 ${
+      className={`rounded-md border p-4 transition-all duration-200 ${
         sent
           ? "border-teal-200/60 bg-teal-50/50 shadow-sm"
           : "border-slate-200/50 bg-white/80 shadow-sm hover:shadow-md"
@@ -196,7 +196,7 @@ function ReminderRow({
             type="button"
             onClick={handleConfirm}
             disabled={confirming}
-            className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50 px-4 py-2 text-sm font-medium text-emerald-800 transition hover:border-emerald-300 hover:bg-emerald-100 disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-md border border-emerald-200/80 bg-emerald-50 px-4 py-2 text-sm font-medium text-emerald-800 transition hover:border-emerald-300 hover:bg-emerald-100 disabled:opacity-60"
             title="Paciente confirmou pessoalmente ou por outro meio"
           >
             <UserCheck className="h-4 w-4" />
@@ -217,7 +217,7 @@ function ReminderRow({
             onClick={() => {
               if (!sent) void handleMarkSent();
             }}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366] px-4 py-2 text-sm font-medium text-white shadow-md shadow-[#25D366]/30 transition hover:bg-[#20bd5a] hover:shadow-lg"
+            className="inline-flex items-center gap-1.5 rounded-md bg-[#25D366] px-4 py-2 text-sm font-medium text-white shadow-md shadow-[#25D366]/30 transition hover:bg-[#20bd5a] hover:shadow-lg"
           >
             <MessageCircle className="h-4 w-4" />
             WhatsApp

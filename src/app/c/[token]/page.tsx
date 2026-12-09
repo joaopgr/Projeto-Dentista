@@ -21,14 +21,14 @@ export default async function ConfirmAppointmentPage({
   const result = await respondToAppointmentByToken(token, action);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-teal-50 via-white to-slate-50 px-4 py-10">
-      <div className="w-full max-w-md rounded-[2rem] border border-white/60 bg-white/95 p-8 shadow-2xl shadow-slate-900/10 backdrop-blur-sm">
+    <div className="flex min-h-screen items-center justify-center bg-[#f4f3f1] px-4 py-10">
+      <div className="w-full max-w-md rounded-lg border border-slate-200 bg-white p-8">
         <div className="mb-6 flex items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-600 to-teal-800 text-lg font-bold text-white shadow-md shadow-teal-600/25">
+          <div className="flex h-11 w-11 items-center justify-center rounded-sm bg-teal-900 font-serif text-sm text-white">
             {BRAND.initials}
           </div>
           <div>
-            <p className="font-bold text-slate-900">{BRAND.name}</p>
+            <p className="font-serif text-lg text-slate-900">{BRAND.name}</p>
             <p className="text-xs text-slate-500">{BRAND.tagline}</p>
           </div>
         </div>
@@ -110,7 +110,7 @@ export default async function ConfirmAppointmentPage({
                   </span>
                 )}
                 <span
-                  className={`mt-4 inline-block rounded-full px-3 py-1 text-sm font-medium ${
+                  className={`mt-4 inline-block rounded-md px-3 py-1 text-sm font-medium ${
                     result.status === "confirmed"
                       ? "bg-teal-100 text-teal-800"
                       : "bg-red-100 text-red-800"

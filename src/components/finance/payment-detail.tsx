@@ -136,7 +136,7 @@ export function PaymentDetail({
               </div>
               <div className="flex items-center gap-2">
                 <span
-                  className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                  className={`rounded-md px-2.5 py-0.5 text-xs font-medium ${
                     inst.status === "paid"
                       ? "bg-teal-100 text-teal-800"
                       : "bg-slate-100 text-slate-600"

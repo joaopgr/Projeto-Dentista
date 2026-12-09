@@ -70,16 +70,19 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-10">
-      <div className="absolute inset-0 bg-gradient-to-br from-teal-950 via-teal-900 to-slate-950" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,255,255,0.12),transparent_55%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(20,184,166,0.15),transparent_50%)]" />
+    <div className="flex min-h-screen bg-[#f4f3f1]">
+      <aside className="hidden w-[42%] flex-col justify-between bg-teal-950 px-12 py-14 lg:flex">
+        <BrandLogo variant="hero" />
+        <p className="max-w-xs text-sm leading-relaxed text-teal-100/75">
+          Agenda, pacientes e controle financeiro da clínica.
+        </p>
+      </aside>
 
-      <div className="relative w-full max-w-md">
-        <BrandLogo variant="hero" className="mb-8" />
+      <div className="flex flex-1 flex-col items-center justify-center px-4 py-10">
+        <BrandLogo variant="header" className="mb-8 lg:hidden" />
 
-        <Card className="rounded-[2rem] border border-white/20 bg-white/92 p-8 shadow-2xl shadow-black/20 backdrop-blur-md">
-          <h2 className="mb-1 text-xl font-bold text-slate-900">Entrar</h2>
+        <Card className="w-full max-w-md shadow-sm">
+          <h2 className="mb-1 font-serif text-2xl font-medium text-slate-900">Entrar</h2>
           <p className="mb-4 text-sm text-slate-500">
             {mode === "client"
               ? "Acompanhe suas consultas e pagamentos"
@@ -142,7 +145,7 @@ export default function LoginPage() {
               </p>
 
               {error && (
-                <p className="rounded-xl bg-red-50 px-3 py-2.5 text-sm text-red-700">
+                <p className="rounded-md border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-700">
                   {error}
                 </p>
               )}
@@ -173,7 +176,7 @@ export default function LoginPage() {
               />
 
               {error && (
-                <p className="rounded-xl bg-red-50 px-3 py-2.5 text-sm text-red-700">
+                <p className="rounded-md border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-700">
                   {error}
                 </p>
               )}

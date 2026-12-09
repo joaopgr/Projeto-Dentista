@@ -109,7 +109,7 @@ async function TodayView({ dia }: { dia?: string }) {
             {list.map((apt) => (
               <li key={apt.id} className="list-row">
                 <Link href={`/agenda/${apt.id}`} className="flex min-w-0 flex-1 items-center gap-4">
-                  <div className="flex shrink-0 flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-teal-500 to-teal-700 px-3 py-2 text-white shadow-md shadow-teal-600/25">
+                  <div className="flex shrink-0 flex-col items-center justify-center rounded-md bg-teal-900 px-3 py-2 text-white">
                     <span className="text-sm font-bold leading-tight">
                       {formatAppointmentRange(apt.scheduled_at, apt.duration_minutes)}
                     </span>
@@ -239,12 +239,12 @@ async function WeekView({ semana }: { semana?: string }) {
                 <h2 className="font-semibold capitalize text-slate-900">
                   {format(day, "EEEE, d/MM", { locale: ptBR })}
                   {today && (
-                    <span className="ml-2 rounded-full bg-teal-100 px-2 py-0.5 text-xs font-medium text-teal-700">
+                    <span className="ml-2 rounded-md bg-teal-100 px-2 py-0.5 text-xs font-medium text-teal-700">
                       Hoje
                     </span>
                   )}
                 </h2>
-                <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
+                <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
                   {dayAppointments.length} consulta(s)
                 </span>
               </div>
@@ -257,7 +257,7 @@ async function WeekView({ semana }: { semana?: string }) {
                     <li key={apt.id}>
                       <Link
                         href={`/agenda/${apt.id}`}
-                        className="block rounded-2xl border border-transparent bg-slate-50/50 p-3.5 transition-all duration-200 hover:border-teal-100 hover:bg-teal-50/50 hover:shadow-sm"
+                        className="block rounded-md border border-transparent bg-slate-50/50 p-3.5 transition-all duration-200 hover:border-teal-100 hover:bg-teal-50/50 hover:shadow-sm"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div>
@@ -301,7 +301,7 @@ function AgendaHeader({
         <p className="page-subtitle capitalize">
           {subtitle}
           {isToday && (
-            <span className="ml-2 rounded-full bg-teal-100 px-2 py-0.5 text-xs font-medium text-teal-700">
+            <span className="ml-2 rounded-md bg-teal-100 px-2 py-0.5 text-xs font-medium text-teal-700">
               Hoje
             </span>
           )}
@@ -365,7 +365,7 @@ function DayNavigation({
       </Link>
       <Link
         href={currentHref}
-        className="rounded-full bg-teal-50 px-4 py-1.5 text-sm font-medium text-teal-700 transition hover:bg-teal-100"
+        className="rounded-md bg-teal-50 px-4 py-1.5 text-sm font-medium text-teal-700 transition hover:bg-teal-100"
       >
         {currentLabel}
       </Link>
@@ -417,7 +417,7 @@ function StatusBadge({ status }: { status: string }) {
 
   return (
     <span
-      className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${colors[status] || "bg-slate-100 text-slate-700"}`}
+      className={`shrink-0 rounded-md px-2 py-0.5 text-xs font-medium ${colors[status] || "bg-slate-100 text-slate-700"}`}
     >
       {APPOINTMENT_STATUS_LABELS[status as keyof typeof APPOINTMENT_STATUS_LABELS] || status}
     </span>

@@ -76,7 +76,7 @@ export function PatientDetailView({
       {tab === "dados" && <PatientForm patient={patient} />}
 
       {tab === "atendimentos" && (
-        <div className="overflow-hidden rounded-[1.75rem] border border-white/60 bg-white/90 shadow-[0_8px_30px_rgba(15,23,42,0.06)]">
+        <div className="overflow-hidden rounded-lg border border-white/60 bg-white/90 ">
           {!appointments.length ? (
             <div className="px-4 py-10 text-center text-sm text-slate-500">
               Nenhum atendimento registrado.{" "}
@@ -107,7 +107,7 @@ export function PatientDetailView({
                         ({formatDurationMinutes(apt.duration_minutes)})
                       </p>
                     </div>
-                    <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
+                    <span className="rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
                       {APPOINTMENT_STATUS_LABELS[apt.status]}
                     </span>
                   </Link>
@@ -119,7 +119,7 @@ export function PatientDetailView({
       )}
 
       {tab === "pagamentos" && (
-        <div className="overflow-hidden rounded-[1.75rem] border border-white/60 bg-white/90 shadow-[0_8px_30px_rgba(15,23,42,0.06)]">
+        <div className="overflow-hidden rounded-lg border border-white/60 bg-white/90 ">
           {!payments.length ? (
             <div className="px-4 py-10 text-center text-sm text-slate-500">
               Nenhum pagamento registrado.{" "}

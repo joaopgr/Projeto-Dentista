@@ -39,7 +39,7 @@ export function QuickConfirmButton({
 
   if (done) {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-medium text-emerald-800">
+      <span className="inline-flex items-center gap-1 rounded-md bg-emerald-100 px-2.5 py-1 text-xs font-medium text-emerald-800">
         <Check className="h-3.5 w-3.5" />
         Confirmado
       </span>

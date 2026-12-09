@@ -26,7 +26,7 @@ function AppointmentCard({ appointment }: { appointment: Appointment }) {
   const [y, m, d] = date.split("-");
 
   return (
-    <div className="rounded-2xl border border-slate-200/50 bg-white/90 p-4 shadow-sm transition hover:shadow-md">
+    <div className="rounded-md border border-slate-200/50 bg-white/90 p-4 shadow-sm transition hover:shadow-md">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <p className="font-medium text-slate-900">
@@ -36,7 +36,7 @@ function AppointmentCard({ appointment }: { appointment: Appointment }) {
             {d}/{m}/{y} às {time} · {formatDurationMinutes(appointment.duration_minutes)}
           </p>
         </div>
-        <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
+        <span className="rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
           {APPOINTMENT_STATUS_LABELS[appointment.status]}
         </span>
       </div>
@@ -59,11 +59,11 @@ export function ClientPortalView({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-[1.75rem] border border-teal-200/40 bg-gradient-to-br from-teal-50/90 via-white to-white p-6 shadow-[0_8px_30px_rgba(13,148,136,0.08)]">
-        <p className="text-sm font-medium text-teal-800">
-          Bem-vindo(a), <span className="font-semibold">{patient.full_name}</span>!
+      <div className="border-b border-slate-200 pb-5">
+        <p className="font-serif text-2xl text-slate-900">
+          Bem-vindo(a), {patient.full_name}
         </p>
-        <p className="mt-1 text-xs text-teal-700/70">{BRAND.name}</p>
+        <p className="mt-1 text-sm text-slate-500">{BRAND.name}</p>
         <p className="mt-2 text-sm text-slate-600">
           Acompanhe suas consultas e pagamentos
         </p>
@@ -87,7 +87,7 @@ export function ClientPortalView({
       </div>
 
       {tab === "dados" && (
-        <div className="rounded-[1.75rem] border border-white/60 bg-white/90 p-6 shadow-[0_8px_30px_rgba(15,23,42,0.06)]">
+        <div className="rounded-lg border border-white/60 bg-white/90 p-6 ">
           <dl className="grid gap-4 sm:grid-cols-2">
             <div>
               <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">

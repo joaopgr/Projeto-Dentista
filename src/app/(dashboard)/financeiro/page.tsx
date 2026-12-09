@@ -174,7 +174,7 @@ export default async function FinanceiroPage() {
                         {formatCurrency(Number(p.net_amount))}
                       </td>
                       <td className="py-3">
-                        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
+                        <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
                           {status} ({paid}/{total})
                         </span>
                       </td>
@@ -206,19 +206,17 @@ function FinanceStat({
   value: string;
   variant: "teal" | "slate" | "blue";
 }) {
-  const styles = {
-    teal: "from-teal-500 to-teal-600",
-    slate: "from-slate-600 to-slate-700",
-    blue: "from-sky-500 to-blue-600",
+  const accents = {
+    teal: "text-teal-800",
+    slate: "text-slate-500",
+    blue: "text-slate-500",
   };
 
   return (
-    <div className={`rounded-[1.75rem] bg-gradient-to-br ${styles[variant]} p-6 text-white shadow-[0_12px_40px_rgba(15,23,42,0.15)]`}>
-      <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-sm">
-        {icon}
-      </div>
-      <p className="text-xs text-white/80">{label}</p>
-      <p className="mt-1 text-2xl font-bold">{value}</p>
+    <div className="rounded-lg border border-slate-200 bg-white p-5">
+      <div className={`mb-3 ${accents[variant]}`}>{icon}</div>
+      <p className="text-xs uppercase tracking-wide text-slate-500">{label}</p>
+      <p className="mt-1 font-serif text-2xl text-slate-900">{value}</p>
     </div>
   );
 }

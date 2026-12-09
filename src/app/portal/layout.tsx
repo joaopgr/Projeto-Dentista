@@ -21,8 +21,8 @@ export default async function PortalLayout({
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-teal-50/60 via-slate-50 to-white">
-      <header className="border-b border-white/50 bg-white/75 backdrop-blur-xl">
+    <div className="min-h-screen bg-[#f4f3f1]">
+      <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-3xl items-center justify-between px-5 py-5">
           <BrandLogo variant="portal" />
           <ClientSignOutButton />

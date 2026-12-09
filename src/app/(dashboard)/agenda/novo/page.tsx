@@ -269,7 +269,7 @@ function NewAppointmentForm() {
               placeholder="Informações adicionais sobre a consulta"
             />
 
-            <label className="flex cursor-pointer items-start gap-3 rounded-[1.35rem] border border-slate-200/60 bg-slate-50/40 p-4 transition hover:border-teal-200 hover:bg-teal-50/30">
+            <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-slate-200/60 bg-slate-50/40 p-4 transition hover:border-teal-200 hover:bg-teal-50/30">
               <input
                 type="checkbox"
                 checked={registerPayment}

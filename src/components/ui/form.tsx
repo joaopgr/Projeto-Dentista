@@ -7,7 +7,7 @@ import { ButtonHTMLAttributes, InputHTMLAttributes, forwardRef } from "react";
 export { Card, PageHeader } from "@/components/ui/card";
 
 const fieldClass =
-  "w-full rounded-2xl border border-slate-200/70 bg-white/70 px-4 py-3 text-sm text-slate-900 shadow-sm shadow-slate-200/30 placeholder:text-slate-400 transition-all duration-200 focus:border-teal-400 focus:bg-white focus:shadow-md focus:shadow-teal-500/10 focus:ring-4 focus:ring-teal-500/10";
+  "w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-teal-800 focus:ring-2 focus:ring-teal-800/15";
 
 export const Input = forwardRef<
   HTMLInputElement,
