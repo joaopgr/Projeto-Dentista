@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Calendar,
@@ -35,14 +35,13 @@ export function SidebarNav() {
             key={href}
             href={href}
             className={cn(
-              "mb-1 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition",
+              "mb-1 block rounded-xl text-sm transition",
               active
                 ? "bg-teal-500 font-medium text-white shadow-sm"
                 : "text-slate-600 hover:bg-teal-50 hover:text-teal-800"
             )}
           >
-            <Icon className="h-4 w-4 shrink-0" />
-            {label}
+            <NavLinkBody icon={Icon} label={label} active={active} />
           </Link>
         );
       })}
@@ -65,18 +64,42 @@ export function MobileNav() {
             key={href}
             href={href}
             className={cn(
-              "flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium",
-              active
-                ? "bg-teal-500 text-white"
-                : "text-slate-500 hover:bg-teal-50"
+              "shrink-0 rounded-lg text-xs font-medium",
+              active ? "bg-teal-500 text-white" : "text-slate-500 hover:bg-teal-50"
             )}
           >
-            <Icon className="h-3.5 w-3.5" />
-            {label}
+            <NavLinkBody icon={Icon} label={label} active={active} compact />
           </Link>
         );
       })}
     </nav>
+  );
+}
+
+function NavLinkBody({
+  icon: Icon,
+  label,
+  active,
+  compact,
+}: {
+  icon: LucideIcon;
+  label: string;
+  active: boolean;
+  compact?: boolean;
+}) {
+  const { pending } = useLinkStatus();
+
+  return (
+    <span
+      className={cn(
+        "flex items-center",
+        compact ? "gap-1.5 px-3 py-2" : "gap-3 px-3 py-2.5",
+        pending && !active && "rounded-xl bg-teal-100 text-teal-900"
+      )}
+    >
+      <Icon className={compact ? "h-3.5 w-3.5" : "h-4 w-4 shrink-0"} />
+      {label}
+    </span>
   );
 }
 

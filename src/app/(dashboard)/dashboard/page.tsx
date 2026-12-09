@@ -21,17 +21,10 @@ export default async function DashboardPage() {
 
   const [
     { count: patientsCount },
-    { count: todayAppointmentsCount },
     { data: todayAppointments },
     { data: materials, error: materialsError },
   ] = await Promise.all([
     supabase.from("patients").select("*", { count: "exact", head: true }),
-    supabase
-      .from("appointments")
-      .select("*", { count: "exact", head: true })
-      .gte("scheduled_at", dayStart)
-      .lte("scheduled_at", dayEnd)
-      .neq("status", "cancelled"),
     supabase
       .from("appointments")
       .select("*, patients(full_name, phone)")
@@ -39,8 +32,9 @@ export default async function DashboardPage() {
       .lte("scheduled_at", dayEnd)
       .neq("status", "cancelled")
       .order("scheduled_at", { ascending: true }),
-    supabase.from("materials").select("*"),
+    supabase.from("materials").select("id, quantity, min_quantity"),
   ]);
+  const todayAppointmentsCount = todayAppointments?.length ?? 0;
 
   const materialsList = materialsError ? [] : (materials ?? []);
   const lowStockCount = materialsList.filter(isLowStock).length;

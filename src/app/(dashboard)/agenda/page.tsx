@@ -62,16 +62,18 @@ async function TodayView({ dia }: { dia?: string }) {
   const dayParam = format(dayStart, "yyyy-MM-dd");
 
   const supabase = await createClient();
-  const { data: appointments } = await supabase
-    .from("appointments")
-    .select("*, patients(id, full_name, phone)")
-    .gte("scheduled_at", dayStart.toISOString())
-    .lte("scheduled_at", dayEnd.toISOString())
-    .neq("status", "cancelled")
-    .order("scheduled_at", { ascending: true });
+  const [{ data: appointments }, reminderAppointments] = await Promise.all([
+    supabase
+      .from("appointments")
+      .select("*, patients(id, full_name, phone)")
+      .gte("scheduled_at", dayStart.toISOString())
+      .lte("scheduled_at", dayEnd.toISOString())
+      .neq("status", "cancelled")
+      .order("scheduled_at", { ascending: true }),
+    fetchReminderAppointments(),
+  ]);
 
   const list = normalizeAppointments(appointments);
-  const reminderAppointments = await fetchReminderAppointments();
   const appUrl = getAppBaseUrl();
 
   return (
@@ -151,15 +153,17 @@ async function CalendarView({ semana }: { semana?: string }) {
   const weekParam = format(weekStart, "yyyy-MM-dd");
 
   const supabase = await createClient();
-  const { data: appointments } = await supabase
-    .from("appointments")
-    .select("*, patients(id, full_name, phone)")
-    .gte("scheduled_at", weekStart.toISOString())
-    .lte("scheduled_at", weekEnd.toISOString())
-    .order("scheduled_at", { ascending: true });
+  const [{ data: appointments }, reminderAppointments] = await Promise.all([
+    supabase
+      .from("appointments")
+      .select("*, patients(id, full_name, phone)")
+      .gte("scheduled_at", weekStart.toISOString())
+      .lte("scheduled_at", weekEnd.toISOString())
+      .order("scheduled_at", { ascending: true }),
+    fetchReminderAppointments(),
+  ]);
 
   const list = normalizeAppointments(appointments);
-  const reminderAppointments = await fetchReminderAppointments();
   const appUrl = getAppBaseUrl();
 
   return (
@@ -194,15 +198,17 @@ async function WeekView({ semana }: { semana?: string }) {
   const nextWeek = format(addWeeks(weekStart, 1), "yyyy-MM-dd");
 
   const supabase = await createClient();
-  const { data: appointments } = await supabase
-    .from("appointments")
-    .select("*, patients(id, full_name, phone)")
-    .gte("scheduled_at", weekStart.toISOString())
-    .lte("scheduled_at", weekEnd.toISOString())
-    .order("scheduled_at", { ascending: true });
+  const [{ data: appointments }, reminderAppointments] = await Promise.all([
+    supabase
+      .from("appointments")
+      .select("*, patients(id, full_name, phone)")
+      .gte("scheduled_at", weekStart.toISOString())
+      .lte("scheduled_at", weekEnd.toISOString())
+      .order("scheduled_at", { ascending: true }),
+    fetchReminderAppointments(),
+  ]);
 
   const grouped = groupByDay(normalizeAppointments(appointments));
-  const reminderAppointments = await fetchReminderAppointments();
   const appUrl = getAppBaseUrl();
 
   return (
